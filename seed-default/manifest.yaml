@@ -28,6 +28,7 @@ include:
   - basic-fixes.yaml
   - kernel-install.yaml
   - systemd-presets.yaml
+  - ca-trust.yaml
 
 packages:
   # this is implied by dependencies but let's make it explicit
