@@ -4,4 +4,7 @@
 variables:
   distro: "fedora"
 
-packages: []
+packages:
+  # Enhanced VT console, not in RHEL9 or RHEL10
+  # https://fedoraproject.org/wiki/Changes/UseKmsconVTConsole
+  - kmscon

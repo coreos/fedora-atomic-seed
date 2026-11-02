@@ -7,3 +7,6 @@ packages:
   - fedora-repos-archive
   # Not in RHEL10
   - systemd-resolved
+  # Enhanced VT console, not in RHEL9 or RHEL10
+  # https://fedoraproject.org/wiki/Changes/UseKmsconVTConsole
+  - kmscon
