@@ -9,7 +9,7 @@ postprocess:
     # https://github.com/coreos/fedora-coreos-tracker/issues/1896#issuecomment-2848251507
     disable dnf-makecache.timer
     EOF
-  # Enable bootloader-update.service on F43+ and CentOS9+
+  # Enable bootloader-update.service on F43+, and CentOS9+ and AlmaLinux9+
   # https://github.com/coreos/fedora-coreos-tracker/issues/1468#issuecomment-2996654547
   # https://fedoraproject.org/wiki/Changes/AutomaticBootloaderUpdatesBootc
   - |
@@ -25,8 +25,9 @@ postprocess:
                 echo "enable bootloader-update.service" >> "$preset_file_name"
             fi
             ;;
-        centos)
-            if [ "$VERSION_ID" -ge 9 ]; then
+        centos|almalinux)
+            # The VERSION_ID of AlmaLinux includes the minor version (e.g. 10.1)
+            if [ "${VERSION_ID%%.*}" -ge 9 ]; then
                 echo "enable bootloader-update.service" >> "$preset_file_name"
             fi
             ;;
