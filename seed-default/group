@@ -18,6 +18,7 @@ dialout:x:18:
 floppy:x:19:
 games:x:20:
 rpcuser:x:29:
+rpc:x:32:
 tape:x:33:
 video:x:39:
 dip:x:40:
@@ -25,6 +26,8 @@ ftp:x:50:
 lock:x:54:
 audio:x:63:
 tcpdump:x:72:
+sshd:x:74:
+dbus:x:81:
 nobody:x:99:
 users:x:100:
 input:x:104:
