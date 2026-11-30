@@ -9,6 +9,12 @@ variables:
 # Be minimal
 recommends: false
 
+# Drop man, info and doc files. Worth ~21 MiB and nothing reads documentation
+# out of a base image; a derived image that wants it can install it.
+# /usr/share/licenses is unaffected. This matches what fedora-coreos-config
+# already does in its own manifests.
+documentation: false
+
 # Default to `bash` in our container, the same as other containers we ship.
 container-cmd:
   - /sbin/init
