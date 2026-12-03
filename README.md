@@ -15,13 +15,27 @@ podman build --security-opt=label=disable --cap-add=all \
 
 # Testing with `bcvk`
 
-To test the built container with `bcvk`:
+`bcvk` drives `bootc install` by booting the image, SSHing in over QEMU port
+forwarding, and running the install in the guest. That means it is Linux-only:
+it needs QEMU/KVM, `virtiofsd` and `libvirtd` on the host. On macOS use
+[`podman-bootc`](https://github.com/containers/podman-bootc/) instead — bcvk
+does not support it.
 
 ```
 sudo dnf install -y bcvk
-bcvk libvirt run --filesystem xfs --name seed localhost/fedora-atomic-seed:latest
+sudo systemctl enable --now libvirtd
+bcvk libvirt run --name seed localhost/fedora-atomic-seed:latest
 bcvk libvirt ssh seed
 ```
+
+The image declares `root-fs-type = "xfs"` in `/usr/lib/bootc/install/05-seed.toml`,
+so `--filesystem` is optional. Pass it only to override, for example
+`--filesystem btrfs`.
+
+If the VM boots but `bcvk` times out after 240s, check the guest got a DHCP
+lease: without a network manager the guest never gets an address, so QEMU's
+port forwarding accepts the connection and then hangs at banner exchange.
+This image enables `NetworkManager` and `sshd` for that reason.
 
 To then delete the running VM and the disk image:
 
@@ -48,6 +62,10 @@ sudo image-builder build                            \
     --bootc-ref localhost/fedora-atomic-seed:latest \
     --bootc-default-fs xfs qcow2
 ```
+
+`--bootc-default-fs` is optional: the image declares `xfs` in
+`/usr/lib/bootc/install/05-seed.toml`, and image-builder picks that up when the
+flag is omitted.
 
 This will output something like:
 
