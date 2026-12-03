@@ -29,6 +29,7 @@ include:
   - kernel-install.yaml
   - systemd-presets.yaml
   - ca-trust.yaml
+  - install-config.yaml
 
 packages:
   - python3
