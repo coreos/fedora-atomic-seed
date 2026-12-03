@@ -1,0 +1,28 @@
+# The root filesystem the image installs itself with.
+#
+# bootc reads /usr/lib/bootc/install/*.toml (overdrop, so /etc and /run win) and
+# without a `root-fs-type` it refuses to install:
+#
+#   error: Installing to disk: Creating rootfs: No install configuration found,
+#   and no filesystem specified
+#
+# That failure is what forces every caller to pass a filesystem explicitly:
+# `bcvk libvirt run --filesystem xfs`, `image-builder --bootc-default-fs xfs`.
+# Declaring it once in the image means the documented bcvk and image-builder
+# invocations work without the flag, which matters for the seed's stated
+# purpose of being immediately usable in CI.
+#
+# xfs matches the filesystem both call sites already name. It is a default, not
+# a hard requirement: a descendant that wants btrfs or ext4 overrides it from
+# /etc/bootc/install/ or on the command line.
+postprocess:
+  - |
+    #!/usr/bin/env bash
+    set -xeuo pipefail
+    mkdir -p /usr/lib/bootc/install
+    cat > /usr/lib/bootc/install/05-seed.toml << 'TOML'
+    # Default root filesystem for installs from this image.
+    # Override in /etc/bootc/install/ or with --filesystem/--bootc-default-fs.
+    [install]
+    root-fs-type = "xfs"
+    TOML
