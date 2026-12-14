@@ -4,6 +4,9 @@ Bootable container images that represent a stream of software updates
 that are tested and can be used as inputs for layered container builds
 to easily create many different Operating system variants.
 
+Images automatically built by Konflux from this repo are currently available here:
+https://quay.io/repository/konflux-fedora/atomic-tenant/fedora-atomic-seed
+
 ## Building
 
 To build locally simply run:
