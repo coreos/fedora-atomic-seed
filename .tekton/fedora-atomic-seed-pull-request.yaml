@@ -42,7 +42,7 @@ spec:
   pipelineRef:
     params:
     - name: bundle
-      value: quay.io/bootc-devel/tekton-catalog/pipeline-buildah-build-bootc-multi-platform-oci-ta@sha256:4179f481e092ff0a574d267be273c7d18c8e8520be9a6a42500325eb616e8e4b
+      value: quay.io/bootc-devel/tekton-catalog/pipeline-buildah-build-bootc-multi-platform-oci-ta@sha256:84d39b8d7d8a90ec4eed46080b02f3556b20a2aaf55622834f45da54c14fcafa
     - name: name
       value: buildah-build-bootc-multi-platform-oci-ta
     - name: kind
