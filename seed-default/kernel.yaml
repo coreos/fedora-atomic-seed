@@ -1,6 +1,16 @@
 # Enable the Linux kernel; see also kernel-rt.
+#
+# Ask for `kernel-core` rather than the `kernel` metapackage. The metapackage
+# is a 0-byte wrapper that additionally pulls `kernel-modules` (~72 MiB of
+# additional hardware drivers on x86_64/aarch64). `kernel-core` carries the
+# storage and network drivers needed to boot a VM, a cloud instance, and the
+# virtio device model that bcvk and image-builder both use.
+#
+# A bare-metal or IoT descendant that wants broad hardware coverage should add
+# `kernel-modules` back at its own layer, which is the cheap direction: adding
+# is supported, removing is not. See docs/package-set.md.
 packages:
- - kernel
+ - kernel-core
 
 exclude-packages:
   - kernel-debug

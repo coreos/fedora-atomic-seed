@@ -9,6 +9,12 @@ variables:
 # Be minimal
 recommends: false
 
+# Drop man, info and doc files. Worth ~21 MiB and nothing reads documentation
+# out of a base image; a derived image that wants it can install it.
+# /usr/share/licenses is unaffected. This matches what fedora-coreos-config
+# already does in its own manifests.
+documentation: false
+
 # Default to `bash` in our container, the same as other containers we ship.
 container-cmd:
   - /sbin/init
@@ -31,9 +37,22 @@ include:
   - ca-trust.yaml
 
 packages:
-  - python3
+  # No python3. It was in the set before anything in the image used it:
+  # nothing in the final image requires `python3` or `python3-libs`, and
+  # `rpm -q --whatrequires` confirms it. It costs ~50 MiB, which makes it the
+  # single largest avoidable package in the seed. It is needed in the *builder*
+  # stage (bootc-base-imagectl is a python script), not here.
+  #
+  # NOTE: re-enable this at the same time as `install-manifests`/`--reinject`
+  # in the Containerfile. Secondary container builds run
+  # /usr/libexec/bootc-base-imagectl inside the final image, and that does need
+  # python3. Cut here and restore there rather than shipping 50 MiB unused.
   # this is implied by dependencies but let's make it explicit
   - coreutils
+  # Timezones. Arrived transitively via python3-libs before; with python3 gone
+  # it has to be stated or `timedatectl set-timezone` has no zoneinfo. Listed
+  # explicitly in base-images minimal-plus for the same reason.
+  - tzdata
   # We need dnf for building derived container images. In Fedora, this pulls
   # in dnf5. In CentOS/RHEL, this pulls in dnf(4). We can simplify this back to
   # just `dnf` once the `dnf` package is retired from Fedora.
